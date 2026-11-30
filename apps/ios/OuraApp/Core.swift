@@ -13,7 +13,7 @@ struct DayAnalysisRequest: Equatable {
 /// the source of truth and a fresh summary always replaces this after launch. Keeping
 /// it out of UserDefaults avoids loading a potentially large signal payload there.
 enum SummaryCache {
-    private static let queue = DispatchQueue(label: "md.thomas.openoura.summary-cache", qos: .utility)
+    private static let queue = DispatchQueue(label: "work.bleite.ourareader.summary-cache", qos: .utility)
     private static var url: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

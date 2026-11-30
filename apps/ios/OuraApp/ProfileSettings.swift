@@ -163,7 +163,7 @@ struct ProfileSettingsView: View {
                         Text(health.status).font(.footnote).foregroundStyle(Obs.ink2)
                     }
                     if health.enabled {
-                        Button("Remove Open Oura samples from Health") {
+                        Button("Remove Oura Reader samples from Health") {
                             health.removeExportedSamples()
                         }
                         .foregroundStyle(Obs.bad)

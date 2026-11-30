@@ -38,3 +38,6 @@ nssa_cache.json
 # Python research/test bytecode
 __pycache__/
 apps/ios/OuraApp/project-model-validation.yml
+
+# Personal signing settings (copy from Local.xcconfig.example).
+apps/ios/OuraApp/Local.xcconfig

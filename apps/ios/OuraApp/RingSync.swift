@@ -5,9 +5,9 @@ import Darwin
 import UIKit
 
 // Shared debug logger for the connect + auth + sync path. View live in Console.app
-// (filter subsystem `md.thomas.openoura`). Stage/progress records replace raw
+// (filter subsystem `work.bleite.ourareader`). Stage/progress records replace raw
 // frames; authentication traffic and device identities are excluded.
-let ringLog = Logger(subsystem: "md.thomas.openoura", category: "ring")
+let ringLog = Logger(subsystem: "work.bleite.ourareader", category: "ring")
 extension Data {
     var hexString: String { map { String(format: "%02x", $0) }.joined() }
 }
@@ -79,12 +79,12 @@ final class RingDiag: ObservableObject, @unchecked Sendable {
         let os = ProcessInfo.processInfo.operatingSystemVersionString
         let v = Bundle.main.infoDictionary
         let app = "\(v?["CFBundleShortVersionString"] ?? "?") (\(v?["CFBundleVersion"] ?? "?"))"
-        return "Open Oura \(app); iOS \(os); \(Date())\(droppedNote)\n\(body)"
+        return "Oura Reader \(app); iOS \(os); \(Date())\(droppedNote)\n\(body)"
     }
 
     func summary() -> String {
         lock.lock(); defer { lock.unlock() }
-        return "Open Oura diagnostics · session=\(DiagStore.shared.sessionID)\n"
+        return "Oura Reader diagnostics · session=\(DiagStore.shared.sessionID)\n"
             + lines.suffix(80).joined(separator: "\n")
     }
 

@@ -5,13 +5,13 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Open Oura</string>
+	<string>Oura Reader</string>
 	<key>CFBundleExecutable</key>
 	<string>OuraApp</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleName</key>
-	<string>Open Oura</string>
+	<string>Oura Reader</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -29,13 +29,13 @@
 		<string>bluetooth-central</string>
 	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Open Oura connects to your Oura ring over Bluetooth to read your health data on-device.</string>
+	<string>Oura Reader connects to your Oura ring over Bluetooth to read your health data on this phone.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>Open Oura connects to your Oura ring over Bluetooth to read your health data on-device.</string>
+	<string>Oura Reader connects to your Oura ring over Bluetooth to read your health data on this phone.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Open Oura can read selected Apple Health data to compare it with your ring metrics on-device.</string>
+	<string>Oura Reader reads the Apple Health data you allow so it can compare it with your ring data on this phone.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>Open Oura uses write access only when you choose to export ring-derived sleep, activity, and heart measurements to Apple Health.</string>
+	<string>Oura Reader only writes the sleep, activity and heart data you choose to export to Apple Health.</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

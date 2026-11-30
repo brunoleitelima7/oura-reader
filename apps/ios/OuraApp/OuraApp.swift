@@ -200,7 +200,7 @@ struct SyncView: View {
             guard verdict.lowercased().contains("ok") else {
                 return "That file is not a healthy database (\(verdict)). Nothing changed."
             }
-        } catch { return "That file is not an Open Oura backup. Nothing changed." }
+        } catch { return "That file is not an Oura Reader backup. Nothing changed." }
 
         do {
             try DB.resetWritableStore()
@@ -1046,7 +1046,7 @@ struct RootView: View {
         ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text("Open Oura").font(Obs.serif(22)).foregroundStyle(Obs.ink)
+                        Text("Oura Reader").font(Obs.serif(22)).foregroundStyle(Obs.ink)
                         Text("beta").font(Obs.mono(9, .medium)).tracking(1.2).foregroundStyle(Obs.muted)
                         Spacer()
                         Button { showProfile = true } label: {
@@ -1246,7 +1246,7 @@ struct BuildStamp: View {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
-        var out = "Open Oura \(short) (\(build)) · \(coreVersion())"
+        var out = "Oura Reader \(short) (\(build)) · \(coreVersion())"
         if let prefix { out = prefix + " · " + out }
         if let signed = Self.signedAt {
             out += " · built \(Self.stampFormat.string(from: signed))"
@@ -1261,7 +1261,10 @@ struct BuildStamp: View {
     }
 
     var body: some View {
-        Text(line)
+        VStack(spacing: 2) {
+            Text(line)
+            Text("Built on open_health and open_oura · MIT")
+        }
             .font(Obs.mono(10))
             .foregroundStyle(Obs.muted)
             .multilineTextAlignment(.center)

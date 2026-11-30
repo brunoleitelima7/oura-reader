@@ -22,7 +22,7 @@ final class DiagStore: NSObject, ObservableObject, @unchecked Sendable {
     }
     @Published private(set) var incidents: [Incident] = []
     @Published private(set) var sessions: [Incident] = []
-    private let queue = DispatchQueue(label: "md.thomas.openoura.diag", qos: .utility)
+    private let queue = DispatchQueue(label: "work.bleite.ourareader.diag", qos: .utility)
     private let pendingLock = NSLock()
     private var pending = 0
     private var dropped = 0
@@ -144,7 +144,7 @@ final class DiagStore: NSObject, ObservableObject, @unchecked Sendable {
     private func openLive() {
         FileManager.default.createFile(atPath: live.path, contents: nil)
         file = try? FileHandle(forWritingTo: live)
-        let header = "Open Oura \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] ?? "?"))\n\(ProcessInfo.processInfo.operatingSystemVersionString)\nsession=\(sessionID) started=\(ISO8601DateFormatter().string(from: Date())) core=\(coreVersion())\n[lifecycle] state=\(lifecycle)\n"
+        let header = "Oura Reader \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] ?? "?") (\(Bundle.main.infoDictionary?["CFBundleVersion"] ?? "?"))\n\(ProcessInfo.processInfo.operatingSystemVersionString)\nsession=\(sessionID) started=\(ISO8601DateFormatter().string(from: Date())) core=\(coreVersion())\n[lifecycle] state=\(lifecycle)\n"
         let data = Data(header.utf8)
         try? file?.write(contentsOf: data); size = data.count
     }

@@ -101,7 +101,7 @@ enum ModelCacheStore {
     static let stagingFile = "sleep-staging-cache.json"
     /// Generations kept besides the current one (see `ModelCacheFile.previous`).
     static let previousGenerations = 2
-    private static let queue = DispatchQueue(label: "md.thomas.openoura.model-cache", qos: .utility)
+    private static let queue = DispatchQueue(label: "work.bleite.ourareader.model-cache", qos: .utility)
 
     private static func url(_ file: String) -> URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]

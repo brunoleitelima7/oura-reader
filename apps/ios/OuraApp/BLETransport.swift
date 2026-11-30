@@ -58,7 +58,7 @@ enum BLEError: Error, CustomStringConvertible {
 // @unchecked Sendable: continuations are taken/resumed under `lock`, and the rest of
 // the mutable CB state is only touched on the central manager's callback queue.
 final class BLETransport: NSObject, RingTransport, CBCentralManagerDelegate, CBPeripheralDelegate, @unchecked Sendable {
-    private let bleQueue = DispatchQueue(label: "md.thomas.openoura.ble", qos: .userInitiated)
+    private let bleQueue = DispatchQueue(label: "work.bleite.ourareader.ble", qos: .userInitiated)
     private var closed = false
     private var writeTimeout: DispatchWorkItem?
     private var central: CBCentralManager!

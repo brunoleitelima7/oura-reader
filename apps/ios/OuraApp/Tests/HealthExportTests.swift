@@ -12,11 +12,11 @@ final class HealthExportTests: XCTestCase {
             .compactMap { $0 as? HKQuantitySample }
         XCTAssertFalse(samples.contains { $0.quantityType.identifier == HKQuantityTypeIdentifier.heartRateVariabilitySDNN.rawValue })
         XCTAssertTrue(samples.contains { $0.quantityType.identifier == HKQuantityTypeIdentifier.restingHeartRate.rawValue })
-        let hrv = samples.first { ($0.metadata?[HKMetadataKeySyncIdentifier] as? String)?.hasPrefix("openoura.hrv.") == true }
+        let hrv = samples.first { ($0.metadata?[HKMetadataKeySyncIdentifier] as? String)?.hasPrefix("ourareader.hrv.") == true }
         if let expectedType = HealthExport.ringHRVType {
             XCTAssertEqual(hrv?.quantityType, expectedType)
             XCTAssertEqual(hrv?.quantity.doubleValue(for: .secondUnit(with: .milli)), 72)
-            XCTAssertEqual(hrv?.metadata?[HKMetadataKeySyncIdentifier] as? String, "openoura.hrv.rmssd.100")
+            XCTAssertEqual(hrv?.metadata?[HKMetadataKeySyncIdentifier] as? String, "ourareader.hrv.rmssd.100")
         } else {
             XCTAssertNil(hrv)
         }
@@ -40,10 +40,10 @@ final class HealthExportTests: XCTestCase {
                                                            doubleValue: 60), start: at, end: at,
                              metadata: id.map { [HKMetadataKeySyncIdentifier: $0, HKMetadataKeySyncVersion: 1] })
         }
-        let legacy = sample(sdnn, "openoura.hrv.100")
+        let legacy = sample(sdnn, "ourareader.hrv.100")
         let legitimate = sample(sdnn, "another-export.sdnn.100")
         let untagged = sample(sdnn, nil)
-        let otherMetric = sample(rhr, "openoura.hrv.100")
+        let otherMetric = sample(rhr, "ourareader.hrv.100")
         XCTAssertEqual(HealthExport.legacyHRVSamples([legacy, legitimate, untagged, otherMetric]).map(\.uuid), [legacy.uuid])
     }
 
