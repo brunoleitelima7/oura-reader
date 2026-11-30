@@ -1,0 +1,39 @@
+schema: spec-driven
+
+context: |
+  Oura Reader is a personal iPhone app for one person (Bruno) and one Oura Gen3 ring.
+  It reads the ring directly over Bluetooth. No Oura account, membership, API or cloud.
+  The repo is a fork of github.com/Th0rgal/open_health (MIT), which builds on
+  github.com/Th0rgal/open_oura for the ring protocol, decoders and algorithms.
+
+  Constraints an agent cannot infer from the code:
+  - iOS app only. The web dashboard (dashboard/, crates/oura-cli dashboard) is out of scope.
+    Upstream CLAUDE.md asks to keep web and iOS in sync; that rule does not apply to this fork.
+  - Model free build only. Never add, download, decrypt or reference Oura's proprietary
+    model files (.pt, .ptl, classifier .bin) or libtorch. Code behind `#if TORCH` stays
+    compiled out. Build with apps/ios/OuraApp/project-ci.yml, never project.yml.
+  - Never commit the ring auth key, any oura.db, or Local.xcconfig.
+  - Never send factory reset, DFU or flight mode commands to the ring outside the existing,
+    explicitly confirmed actions. Never run destructive CLI commands against a real ring.
+  - Data never leaves the phone except through an export the user starts.
+  - Do not change the pinned open_oura git rev unless a change says so.
+  - UI copy is concise, direct and non corporate. Avoid em dashes in UI copy.
+
+rules:
+  proposal:
+    - Name every file or folder the change touches in Impact.
+  design:
+    - Say which parts can be verified on the simulator and which need the real ring.
+  tasks:
+    - Rust core changes are verified with `cargo test -p oura-core` and a rebuild of
+      the xcframework via apps/ios/build-xcframework.sh before any Swift task uses them.
+    - Swift changes are verified by building the OuraApp scheme from the project
+      generated with `xcodegen generate --spec project-ci.yml`.
+    - Steps that need the physical ring are marked "(on ring)" so they can be batched.
+
+operations:
+  apply:
+    guidance:
+      - Stop and ask Bruno when a task needs the ring, a Figma file, or the Oura export
+        and it is not available yet. Do not fake data to get past a gate.
+      - Keep diffs inside the files a task names. Do not refactor unrelated upstream code.
